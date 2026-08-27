@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboard — Secure Login</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div class="dashboard-shell" id="dashboardShell" style="display: none;">
+    <div class="dashboard-header">
+      <div>
+        <h1 class="dashboard-header__welcome">Welcome, <span id="welcomeUsername">—</span></h1>
+        <div class="dashboard-header__status">
+          <span class="status-led status-led--good"></span>
+          Account Status: Authenticated
+        </div>
+      </div>
+      <button class="btn btn-secondary logout-btn" id="logoutBtn">Logout</button>
+    </div>
+
+    <div class="alert alert-error" id="dashboardAlertError" role="alert"></div>
+    <div class="alert alert-success" id="dashboardAlertSuccess" role="status"></div>
+
+    <div class="dashboard-card">
+      <h2>Account Profile</h2>
+      <p class="dashboard-card__desc">Information associated with this account.</p>
+      <div class="profile-grid">
+        <div class="profile-field">
+          <div class="profile-field__label">Full Name</div>
+          <div class="profile-field__value" id="profileFullName">—</div>
+        </div>
+        <div class="profile-field">
+          <div class="profile-field__label">Username</div>
+          <div class="profile-field__value" id="profileUsername">—</div>
+        </div>
+        <div class="profile-field">
+          <div class="profile-field__label">Email</div>
+          <div class="profile-field__value" id="profileEmail">—</div>
+        </div>
+        <div class="profile-field">
+          <div class="profile-field__label">Member Since</div>
+          <div class="profile-field__value" id="profileMemberSince">—</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="dashboard-card">
+      <h2>Two-Factor Authentication</h2>
+      <p class="dashboard-card__desc">Add an extra layer of protection using an authenticator app.</p>
+
+      <div class="twofa-status-row" id="twofaStatusRow">
+        <span class="pill pill-off" id="twofaPill">2FA Disabled</span>
+        <div>
+          <button class="btn btn-secondary logout-btn" id="enable2faBtn">Enable 2FA</button>
+          <button class="btn btn-danger logout-btn" id="disable2faBtn" style="display: none;">Disable 2FA</button>
+        </div>
+      </div>
+
+      <!-- 2FA setup flow (hidden until "Enable 2FA" is clicked) -->
+      <div id="twofaSetupPanel" style="display: none; margin-top: 18px;">
+        <div class="qr-box">
+          <img id="qrCodeImage" src="" alt="Scan this QR code with your authenticator app" />
+          <div class="qr-box__key" id="manualEntryKey"></div>
+        </div>
+        <div class="field">
+          <label for="enableTotpCode">Enter code to confirm setup</label>
+          <input type="text" id="enableTotpCode" class="totp-input" inputmode="numeric" maxlength="6" placeholder="000000" />
+          <div class="field-error" id="enableTotpError"></div>
+        </div>
+        <div class="btn-row">
+          <button class="btn btn-primary" id="confirmEnable2faBtn">Confirm &amp; Enable</button>
+          <button class="btn btn-secondary" id="cancelEnable2faBtn">Cancel</button>
+        </div>
+      </div>
+
+      <!-- 2FA disable flow -->
+      <div id="twofaDisablePanel" style="display: none; margin-top: 18px;">
+        <div class="field">
+          <label for="disableTotpCode">Enter your current 6-digit code to disable</label>
+          <input type="text" id="disableTotpCode" class="totp-input" inputmode="numeric" maxlength="6" placeholder="000000" />
+          <div class="field-error" id="disableTotpError"></div>
+        </div>
+        <div class="btn-row">
+          <button class="btn btn-danger" id="confirmDisable2faBtn">Confirm &amp; Disable</button>
+          <button class="btn btn-secondary" id="cancelDisable2faBtn">Cancel</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/script.js"></script>
+</body>
+</html>

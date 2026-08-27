@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Secure Login</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div class="page-shell">
+    <div style="width: 100%; max-width: 420px;">
+      <div class="brand-mark">
+        <span class="brand-mark__label">Access Control</span>
+      </div>
+
+      <div class="access-panel">
+        <div class="access-panel__header">
+          <svg class="access-panel__lock" viewBox="0 0 44 44" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <rect x="10" y="20" width="24" height="18" rx="3" stroke="#ff9f43" stroke-width="2"/>
+            <path d="M15 20V14C15 9.58172 18.5817 6 23 6C27.4183 6 31 9.58172 31 14V20" stroke="#ff9f43" stroke-width="2" stroke-linecap="round"/>
+            <circle cx="22" cy="27" r="2.4" fill="#ff9f43"/>
+            <path d="M22 29.4V33" stroke="#ff9f43" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+          <h1 class="access-panel__title" id="panelTitle">Secure Login</h1>
+          <p class="access-panel__subtitle" id="panelSubtitle">Enter your credentials to continue</p>
+          <div class="access-panel__status">
+            <span class="status-led" id="statusLed"></span>
+            <span id="statusLabel">Awaiting credentials</span>
+          </div>
+        </div>
+
+        <div class="access-panel__body">
+
+          <div class="alert alert-error" id="loginAlertError" role="alert"></div>
+          <div class="alert alert-success" id="loginAlertSuccess" role="status"></div>
+
+          <!-- STEP 1: email/username + password -->
+          <form id="loginForm" novalidate>
+            <div class="field">
+              <label for="identifier">Email or Username</label>
+              <input type="text" id="identifier" name="identifier" autocomplete="username" required />
+              <div class="field-error" id="identifierError"></div>
+            </div>
+
+            <div class="field">
+              <label for="password">Password</label>
+              <input type="password" id="password" name="password" autocomplete="current-password" required />
+              <div class="field-error" id="passwordError"></div>
+            </div>
+
+            <button type="submit" class="btn btn-primary" id="loginSubmitBtn">Login</button>
+          </form>
+
+          <!-- STEP 2: 2FA code (hidden until required) -->
+          <form id="twoFactorForm" novalidate style="display: none;">
+            <div class="field">
+              <label for="totpCode">Verification Code</label>
+              <input type="text" id="totpCode" name="totpCode" class="totp-input" inputmode="numeric" maxlength="6" placeholder="000000" autocomplete="one-time-code" />
+              <div class="field-hint">Enter the 6-digit code from your authenticator app.</div>
+              <div class="field-error" id="totpError"></div>
+            </div>
+            <button type="submit" class="btn btn-primary" id="twoFactorSubmitBtn">Verify &amp; Continue</button>
+          </form>
+
+          <div class="access-panel__footer">
+            <p style="margin-bottom: 8px;"><a href="#" id="forgotPasswordLink">Forgot Password?</a></p>
+            <p>Don't have an account? <a href="register.html">Create Account</a></p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/script.js"></script>
+</body>
+</html>

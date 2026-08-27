@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Create Account — Secure Login</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div class="page-shell">
+    <div style="width: 100%; max-width: 420px;">
+      <div class="brand-mark">
+        <span class="brand-mark__label">Access Control</span>
+      </div>
+
+      <div class="access-panel">
+        <div class="access-panel__header">
+          <svg class="access-panel__lock" viewBox="0 0 44 44" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <rect x="10" y="20" width="24" height="18" rx="3" stroke="#ff9f43" stroke-width="2"/>
+            <path d="M15 20V14C15 9.58172 18.5817 6 23 6C27.4183 6 31 9.58172 31 14V20" stroke="#ff9f43" stroke-width="2" stroke-linecap="round"/>
+            <circle cx="22" cy="27" r="2.4" fill="#ff9f43"/>
+            <path d="M22 29.4V33" stroke="#ff9f43" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+          <h1 class="access-panel__title">Create Account</h1>
+          <p class="access-panel__subtitle">Register for a new secure account</p>
+        </div>
+
+        <div class="access-panel__body">
+
+          <div class="alert alert-error" id="registerAlertError" role="alert"></div>
+          <div class="alert alert-success" id="registerAlertSuccess" role="status"></div>
+
+          <form id="registerForm" novalidate>
+            <div class="field">
+              <label for="fullName">Full Name</label>
+              <input type="text" id="fullName" name="fullName" autocomplete="name" required />
+              <div class="field-error" id="fullNameError"></div>
+            </div>
+
+            <div class="field">
+              <label for="username">Username</label>
+              <input type="text" id="username" name="username" autocomplete="username" required />
+              <div class="field-hint">3–30 characters: letters, numbers, underscores, hyphens.</div>
+              <div class="field-error" id="usernameError"></div>
+            </div>
+
+            <div class="field">
+              <label for="email">Email</label>
+              <input type="email" id="email" name="email" autocomplete="email" required />
+              <div class="field-error" id="emailError"></div>
+            </div>
+
+            <div class="field">
+              <label for="password">Password</label>
+              <input type="password" id="password" name="password" autocomplete="new-password" required />
+
+              <div class="strength-meter">
+                <div class="strength-meter__bar">
+                  <div class="strength-meter__segment" data-segment="1"></div>
+                  <div class="strength-meter__segment" data-segment="2"></div>
+                  <div class="strength-meter__segment" data-segment="3"></div>
+                  <div class="strength-meter__segment" data-segment="4"></div>
+                  <div class="strength-meter__segment" data-segment="5"></div>
+                </div>
+                <div class="strength-meter__label" id="strengthLabel">Password Strength: —</div>
+
+                <ul class="strength-meter__requirements">
+                  <li id="req-length">8+ characters</li>
+                  <li id="req-upper">Uppercase letter</li>
+                  <li id="req-lower">Lowercase letter</li>
+                  <li id="req-number">Number</li>
+                  <li id="req-special">Special character</li>
+                </ul>
+              </div>
+              <div class="field-error" id="passwordError"></div>
+            </div>
+
+            <div class="field">
+              <label for="confirmPassword">Confirm Password</label>
+              <input type="password" id="confirmPassword" name="confirmPassword" autocomplete="new-password" required />
+              <div class="field-error" id="confirmPasswordError"></div>
+            </div>
+
+            <button type="submit" class="btn btn-primary" id="registerSubmitBtn">Register</button>
+          </form>
+
+          <div class="access-panel__footer">
+            <p>Already have an account? <a href="index.html">Login</a></p>
+          </div>
+        </div>
+      </div>
+
+      <div class="security-rail">
+        <div class="security-rail__title">This account is protected by</div>
+        <ul>
+          <li>Passwords hashed with bcrypt — never stored in plain text</li>
+          <li>All database queries use parameterized statements</li>
+          <li>Rate-limited login attempts to slow brute-force access</li>
+          <li>Optional TOTP two-factor authentication</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/script.js"></script>
+</body>
+</html>
